@@ -1,64 +1,144 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090d1c">
+  <meta name="description" content="Smart AI Hub - Your all-in-one AI assistant platform">
   <title>Smart AI Hub</title>
   <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
   <div class="shell">
-    <aside class="sidebar">
-      <div class="brand"><span class="brand-icon">✦</span><span>Smart AI Hub</span></div>
-      <p class="nav-label">WORKSPACE</p>
-      <button class="nav-item active" data-tool="chat">◉ <span>AI Chat</span></button>
-      <button class="nav-item" data-tool="code">⌘ <span>Code Assistant</span></button>
-      <button class="nav-item" data-tool="writing">✎ <span>Writing Assistant</span></button>
-      <button class="nav-item" data-tool="image">▧ <span>Image Prompt Maker</span></button>
-      <div class="sidebar-bottom">
-        <div class="status-dot"></div><span>Starter edition</span>
-      </div>
-    </aside>
+
+    <header class="header">
+      <h1>🤖 Smart AI Hub</h1>
+      <p>Your All-in-One AI Assistant</p>
+    </header>
 
     <main class="main">
-      <header class="topbar">
-        <div><span class="eyebrow">YOUR CREATIVE WORKSPACE</span><h1 id="pageTitle">AI Chat</h1></div>
-        <div class="avatar">AI</div>
-      </header>
 
-      <section class="welcome" id="welcome">
-        <div class="sparkle">✦</div>
-        <p class="eyebrow">WELCOME TO YOUR AI WORKSPACE</p>
-        <h2>What can we create<br><span>today?</span></h2>
-        <p class="subtext">Ask a question, build something, or turn an idea into reality.</p>
+      <section class="welcome">
+        <h2>Welcome to Smart AI Hub</h2>
+        <p>Explore your AI tools in one place.</p>
       </section>
 
-      <section class="chat-area" id="chatArea" aria-live="polite">
-        <div class="empty-card">
-          <div class="empty-icon">✧</div>
-          <h3>Your ideas start here</h3>
-          <p>Choose a tool and write your first prompt below.</p>
+      <section class="tools">
+        <div class="tool-card">
+          <h3>💬 AI Chat</h3>
+          <p>Chat with your AI assistant.</p>
+          <button onclick="openTool('chat')">Open AI Chat</button>
+        </div>
+
+        <div class="tool-card">
+          <h3>💻 AI Coding</h3>
+          <p>Get help with programming and code.</p>
+          <button onclick="openTool('coding')">Open Coding</button>
+        </div>
+
+        <div class="tool-card">
+          <h3>✍️ AI Writer</h3>
+          <p>Create articles, stories and content.</p>
+          <button onclick="openTool('writer')">Open AI Writer</button>
+        </div>
+
+        <div class="tool-card">
+          <h3>🌐 AI Translator</h3>
+          <p>Translate text into different languages.</p>
+          <button onclick="openTool('translator')">Open Translator</button>
         </div>
       </section>
 
-      <section class="composer-wrap">
-        <div class="suggestions">
-          <button class="suggestion" data-prompt="Explain artificial intelligence in simple Bengali.">Explain AI</button>
-          <button class="suggestion" data-prompt="Create a simple responsive landing page using HTML and CSS.">Build a website</button>
-          <button class="suggestion" data-prompt="Write a professional Facebook post introducing a digital marketing service.">Write a post</button>
-        </div>
-        <form id="promptForm" class="composer">
-          <textarea id="promptInput" rows="2" placeholder="Message Smart AI Hub..." required></textarea>
-          <div class="composer-footer">
-            <span id="toolHint">AI Chat · Ready when you are</span>
-            <button id="sendBtn" type="submit"><span>Send</span> ↑</button>
+      <section class="chat-section">
+        <h2>💬 Ask Smart AI</h2>
+
+        <div id="chatBox" class="chat-box">
+          <div class="message bot">
+            Hello! Welcome to Smart AI Hub. How can I help you?
           </div>
-        </form>
-        <p class="disclaimer">AI can make mistakes. Review important information before using it.</p>
+        </div>
+
+        <div class="chat-input">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Type your message..."
+          >
+          <button onclick="sendMessage()">Send</button>
+        </div>
       </section>
+
     </main>
+
+    <footer class="footer">
+      <p>© 2026 Smart AI Hub. All rights reserved.</p>
+    </footer>
+
   </div>
-  <script src="/app.js"></script>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chatBox = document.getElementById("chatBox");
+      const message = input.value.trim();
+
+      if (!message) return;
+
+      chatBox.innerHTML += `
+        <div class="message user">${escapeHTML(message)}</div>
+      `;
+
+      input.value = "";
+
+      const loading = document.createElement("div");
+      loading.className = "message bot";
+      loading.textContent = "Thinking...";
+      chatBox.appendChild(loading);
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+
+        loading.textContent = data.reply || data.error || "No response received.";
+
+      } catch (error) {
+        loading.textContent = "Connection error. Please try again.";
+      }
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function escapeHTML(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function openTool(tool) {
+      if (tool === "chat") {
+        document.querySelector(".chat-section").scrollIntoView({
+          behavior: "smooth"
+        });
+      } else {
+        alert(tool + " feature is coming soon!");
+      }
+    }
+
+    document.getElementById("userInput").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+
 </body>
 </html>
