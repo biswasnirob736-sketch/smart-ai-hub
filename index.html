@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1c">
+  <title>Smart AI Hub</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✦</span><span>Smart AI Hub</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-tool="chat">◉ <span>AI Chat</span></button>
+      <button class="nav-item" data-tool="code">⌘ <span>Code Assistant</span></button>
+      <button class="nav-item" data-tool="writing">✎ <span>Writing Assistant</span></button>
+      <button class="nav-item" data-tool="image">▧ <span>Image Prompt Maker</span></button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>Starter edition</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">YOUR CREATIVE WORKSPACE</span><h1 id="pageTitle">AI Chat</h1></div>
+        <div class="avatar">AI</div>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div class="sparkle">✦</div>
+        <p class="eyebrow">WELCOME TO YOUR AI WORKSPACE</p>
+        <h2>What can we create<br><span>today?</span></h2>
+        <p class="subtext">Ask a question, build something, or turn an idea into reality.</p>
+      </section>
+
+      <section class="chat-area" id="chatArea" aria-live="polite">
+        <div class="empty-card">
+          <div class="empty-icon">✧</div>
+          <h3>Your ideas start here</h3>
+          <p>Choose a tool and write your first prompt below.</p>
+        </div>
+      </section>
+
+      <section class="composer-wrap">
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Explain artificial intelligence in simple Bengali.">Explain AI</button>
+          <button class="suggestion" data-prompt="Create a simple responsive landing page using HTML and CSS.">Build a website</button>
+          <button class="suggestion" data-prompt="Write a professional Facebook post introducing a digital marketing service.">Write a post</button>
+        </div>
+        <form id="promptForm" class="composer">
+          <textarea id="promptInput" rows="2" placeholder="Message Smart AI Hub..." required></textarea>
+          <div class="composer-footer">
+            <span id="toolHint">AI Chat · Ready when you are</span>
+            <button id="sendBtn" type="submit"><span>Send</span> ↑</button>
+          </div>
+        </form>
+        <p class="disclaimer">AI can make mistakes. Review important information before using it.</p>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
